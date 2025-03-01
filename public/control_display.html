@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DORZ System</title>
+    <link rel="stylesheet" href="control.css">
+</head>
+
+<body class="BG">
+    <div class="container">
+        <h1>DORZ</h1>
+
+        <!-- Summary Section -->
+        <div id="summary-container">
+            <!-- Blue Summary Section -->
+            <div class="summary-section">
+                <!-- Blue Team -->
+                <div class="team-image-container">
+                    <img id="preview-image-1" src="default-image.jpg" alt="Selected Image">
+                    <label for="image-file-1" class="custom-file-upload">Browse</label>
+                    <input type="file" id="image-file-1" name="images[]" required accept="image/*">
+                </div>
+
+                <div class="score-color-container">
+                    <table id="blue-box-table">
+                        <tbody>
+                            <tr>
+                                <td class="color-box blue">
+                                    <input type="text" id="message-1" placeholder="Enter Blue Team Name" required>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <table id="blue-points-table">
+                        <tbody>
+                            <tr>
+                                <td id="blue-points">0</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- VS Section -->
+            <div id="vs-container">
+                <span id="vs-text">VS</span>
+            </div>
+
+            <!-- Red Summary Section -->
+            <div class="summary-section">
+                <!-- Red Team -->
+                <div class="team-image-container">
+                    <img id="preview-image-2" src="default-image.jpg" alt="Selected Image">
+                    <label for="image-file-2" class="custom-file-upload">Browse</label>
+                    <input type="file" id="image-file-2" name="images[]" required accept="image/*">
+                </div>
+                <div class="score-color-container">
+                    <table id="red-points-table">
+                        <tbody>
+                            <tr>
+                                <td id="red-points">0</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <table id="red-box-table">
+                        <tbody>
+                            <tr>
+                                <td class="color-box red">
+                                    <input type="text" id="message-2" placeholder="Enter Red Team Name" required>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Display Results Table -->
+        <div id="results-table-container">
+            <table id="results-table">
+                <thead>
+                    <tr id="header-row">
+                        <!-- Display judge names here -->
+                    </tr>
+                </thead>
+                <tbody id="results-tbody">
+                    <!-- Display scores for each round here -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Reset Button -->
+        <button id="resetButton">Reset full</button>
+        <form id="reset-color-form">
+            <label for="round">Reset Colors (Enter Round or leave empty for all):</label>
+            <input type="number" id="round" placeholder="Round number (e.g., 3)">
+            <button id="resetcolorButton" type="submit">Reset Scores</button>
+        </form>
+        <!-- Add Team Image and Name Buttons -->
+        <button type="button" id="upload" onclick="uploadImagesAndMessages()">Upload Image and Name</button>
+
+    </div>
+    <!--
+    <div class="footer">
+        Made by: Trinh Phuong Huy aka Dom<br>
+        Contact: huytrinh870@gmail.com
+    </div>
+    -->
+
+    <script>
+
+        let currentImageIndex = 0;
+
+        function changeBackgroundImage() {
+            // Cycle through the images array
+            currentImageIndex = (currentImageIndex + 1) % images.length;
+            document.body.style.backgroundImage = `url('${images[currentImageIndex]}')`;
+        }
+
+        // Event listener for window resize
+        window.addEventListener('resize', changeBackgroundImage);
+
+        function fetchAndUpdateScores() {
+            fetch('/control-display?format=json')
+                .then(response => response.json())
+                .then(data => {
+                    const { judges, rounds } = data;
+                    const headerRow = document.getElementById('header-row');
+                    const tbody = document.getElementById('results-tbody');
+                    let redTotalPoints = 0;
+                    let blueTotalPoints = 0;
+
+                    headerRow.innerHTML = '';
+                    tbody.innerHTML = '';
+
+                    // Create table header
+                    judges.forEach(judge => {
+                        const th = document.createElement('th');
+                        th.textContent = judge;
+                        headerRow.appendChild(th);
+                    });
+
+                    // Create table rows for each round
+                    rounds.forEach((roundData) => {
+                        const tr = document.createElement('tr');
+                        let redCount = 0;
+                        let blueCount = 0;
+
+                        judges.forEach(judge => {
+                            const td = document.createElement('td');
+                            const color = roundData[judge] || '';
+                            td.className = `result-color-box ${color}`;
+                            tr.appendChild(td);
+
+                            if (color === 'red') redCount++;
+                            if (color === 'blue') blueCount++;
+                        });
+
+                        if (redCount > blueCount) redTotalPoints++;
+                        else if (blueCount > redCount) blueTotalPoints++;
+
+                        tbody.appendChild(tr);
+                    });
+
+                    document.getElementById('red-points').textContent = redTotalPoints;
+                    document.getElementById('blue-points').textContent = blueTotalPoints;
+                })
+                .catch(error => console.error('Error fetching scores:', error));
+        }
+
+        // Fetch and update scores every 1 second
+        setInterval(fetchAndUpdateScores, 1000);
+
+        // Initial fetch
+        fetchAndUpdateScores();
+
+        // Reset scores event
+        document.getElementById('resetButton').addEventListener('click', function () {
+            fetch('/reset-scores', {
+                method: 'POST',
+            }).then(response => {
+                if (response.ok) {
+                    alert('Scores reset successfully!');
+                } else {
+                    alert('Failed to reset full.');
+                }
+            });
+        });
+
+        // Reset theo round cụ thể hoặc reset toàn bộ
+        document.getElementById('reset-color-form').addEventListener('submit', function (event) {
+            event.preventDefault(); // Ngăn form reload trang
+
+            const roundInput = document.getElementById('round').value; // Lấy giá trị từ ô nhập round
+            const requestBody = roundInput ? { round: parseInt(roundInput) } : { round: null }; // Xác định request body
+
+            // Gửi yêu cầu đến API
+            fetch('/reset-colors', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(requestBody),
+            })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.message) {
+                        alert(data.message); // Hiển thị thông báo thành công/lỗi từ server
+                    }
+                    fetchAndUpdateScores(); // Cập nhật giao diện sau khi reset
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('Failed to reset colors.');
+                });
+        });
+
+        function uploadImagesAndMessages() {
+            // Lấy các phần tử trong form
+            const form = document.getElementById('upload-form');
+            const fileInput1 = document.getElementById('image-file-1');
+            const fileInput2 = document.getElementById('image-file-2');
+            const messageInput1 = document.getElementById('message-1');
+            const messageInput2 = document.getElementById('message-2');
+            const ws = new WebSocket('ws://localhost:3000');
+
+            // Gửi thông báo khi kết nối WebSocket thành công
+            ws.onopen = () => {
+                console.log('Connected to WebSocket');
+            };
+
+            ws.onmessage = function (event) {
+                const [imageLink1, imageLink2, message1, message2] = event.data.split('|');
+
+                document.getElementById('preview-image-1').src = imageLink1;
+                document.getElementById('preview-image-2').src = imageLink2;
+                document.getElementById('message-1').value = message1;
+                document.getElementById('message-2').value = message2;
+
+                // Save to localStorage so it persists on page reload
+                localStorage.setItem('blue-team-image', imageLink1);
+                localStorage.setItem('red-team-image', imageLink2);
+                localStorage.setItem('blue-team-name', message1);
+                localStorage.setItem('red-team-name', message2);
+            };
+
+            //form.addEventListener('submit', (event) => {
+            //   event.preventDefault();
+
+            const formData = new FormData();
+            formData.append('images', fileInput1.files[0]);
+            formData.append('images', fileInput2.files[0]);
+
+            // Gửi tin nhắn
+            const message1 = messageInput1.value;
+            const message2 = messageInput2.value;
+            // Tải lên file ảnh
+            fetch('/upload', {
+                method: 'POST',
+                body: formData,
+            })
+                .then(response => response.json())
+                .then(data => {
+                    const imageLink1 = data[0].path;  // Đảm bảo đây là URL hợp lệ của ảnh đầu tiên
+                    const imageLink2 = data[1].path;  // Đảm bảo đây là URL hợp lệ của ảnh thứ hai
+                    console.log('Uploaded image links:', imageLink1, imageLink2);
+
+                    // Gửi đường dẫn ảnh qua WebSocket đến Page B
+                    // Gửi URL ảnh và tin nhắn qua WebSocket đến Page B (không mã hóa JSON)
+                    ws.send(imageLink1 + "|" + imageLink2 + "|" + message1 + "|" + message2); // Gửi mảng chứa đường dẫn ảnh
+                })
+                .catch(error => console.error('Error:', error));
+        };
+        // }
+        // Gắn sự kiện vào nút upload
+        document.getElementById('upload').addEventListener('click', uploadImagesAndMessages);
+        // Khi trang tải lại, lấy ảnh từ localStorage
+        document.addEventListener('DOMContentLoaded', reloadImages);
+        document.getElementById('image-file-1').addEventListener('change', function (event) {
+            const file = event.target.files[0]; // Get the selected file
+            const previewImage = document.getElementById('preview-image-1'); // Corrected ID
+            const fileNameSpan = document.getElementById('file-name-1'); // Corrected ID
+
+            if (file) {
+                const fileURL = URL.createObjectURL(file); // Create a temporary URL for the image
+                previewImage.src = fileURL; // Update the image preview
+                fileNameSpan.textContent = file.name; // Display the file name
+            } else {
+                previewImage.src = "default-image.jpg"; // Reset to default image if no file is selected
+                fileNameSpan.textContent = "No file selected";
+            }
+        });
+        // Function to update the preview image and file name
+        function updatePreview(inputId, previewId, fileNameId, storageKey) {
+            const fileInput = document.getElementById(inputId);
+            const previewImage = document.getElementById(previewId);
+            const fileNameSpan = document.getElementById(fileNameId);
+
+            // Load stored image when page loads
+            const storedImage = localStorage.getItem(storageKey);
+            if (storedImage) {
+                previewImage.src = storedImage;
+            }
+
+            fileInput.addEventListener('change', function (event) {
+                const file = event.target.files[0]; // Get the selected file
+                if (file) {
+                    const fileURL = URL.createObjectURL(file);
+                    previewImage.src = fileURL;
+                    previewImage.style.display = "block";
+                    fileNameSpan.textContent = file.name;
+
+                    // Store image URL
+                    localStorage.setItem(storageKey, fileURL);
+                } else {
+                    previewImage.src = "default-image.jpg";
+                    previewImage.style.display = "none";
+                    fileNameSpan.textContent = "No file selected";
+                }
+            });
+        }
+
+        // Ensure function runs after DOM is loaded
+        document.addEventListener('DOMContentLoaded', function () {
+            updatePreview("image-file-1", "preview-image-1", "file-name-1", "blue-team-image");
+            updatePreview("image-file-2", "preview-image-2", "file-name-2", "red-team-image");
+        });
+    </script>
+
+</body>
+
+</html>
