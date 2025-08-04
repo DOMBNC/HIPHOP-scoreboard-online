@@ -29,7 +29,6 @@ HIPHOP Scoreboard Online is an innovative platform designed to track and showcas
 - **Frontend**: `html`,`css`,`javascript` for a responsive user interface.
 - **Backend**: `Node.js` and `python`.
 - **Database**: `SQLlite` for dynamic data storage.
-- **Hosting**: Deployed on `AWS` for reliability and performance, or transfer declaration with localhost format on user's computer.
 
 ------------------------------------------------------------------------------------------------
 
