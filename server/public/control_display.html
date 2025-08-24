@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DORZ System</title>
+    <link rel="stylesheet" href="./css/control.css">
+</head>
+
+<body class="BG">
+    <div class="container">
+        <h1>DORZ</h1>
+
+        <!-- Summary Section -->
+        <div id="summary-container">
+            <!-- Blue Summary Section -->
+            <div class="summary-section">
+                <!-- Blue Team -->
+                <div class="team-image-container">
+                    <img id="preview-image-1" src="default-image.jpg" alt="Selected Image">
+                    <!-- <label for="image-file-1" class="custom-file-upload">Browse</label>
+                    <input type="file" id="image-file-1" name="images[]" required accept="image/*"> -->
+                </div>
+
+                <div class="score-color-container">
+                    <table id="blue-box-table">
+                        <tbody>
+                            <tr>
+                                <td class="color-box blue">
+                                    <input type="text" list="contestant-list" id="message-1"
+                                        placeholder="Enter Blue Team Name" required>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <table id="blue-points-table">
+                        <tbody>
+                            <tr>
+                                <td id="blue-points">0</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- VS Section -->
+            <div id="vs-container">
+                <span id="vs-text">VS</span>
+            </div>
+
+            <!-- Red Summary Section -->
+            <div class="summary-section">
+                <!-- Red Team -->
+                <div class="team-image-container">
+                    <img id="preview-image-2" src="default-image.jpg" alt="Selected Image">
+                    <!-- <label for="image-file-2" class="custom-file-upload">Browse</label>
+                    <input type="file" id="image-file-2" name="images[]" required accept="image/*"> -->
+                </div>
+                <div class="score-color-container">
+                    <table id="red-points-table">
+                        <tbody>
+                            <tr>
+                                <td id="red-points">0</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <table id="red-box-table">
+                        <tbody>
+                            <tr>
+                                <td class="color-box red">
+                                    <input type="text" list="contestant-list" id="message-2"
+                                        placeholder="Enter Red Team Name" required>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Display Results Table -->
+        <div id="results-table-container">
+            <table id="results-table">
+                <thead>
+                    <tr id="header-row">
+                        <!-- Display judge names here -->
+                    </tr>
+                </thead>
+                <tbody id="results-tbody">
+                    <!-- Display scores for each round here -->
+                </tbody>
+            </table>
+        </div>
+
+        <footer class="action-footer">
+
+            <!-- Nhóm các nút Reset -->
+            <div class="footer-group">
+                <button id="resetButton" class="footer-button">Reset Full</button>
+                <form id="reset-color-form" class="footer-form">
+                    <label for="round">Reset Round:</label>
+                    <input type="number" id="round" placeholder="Round #">
+                    <button id="resetcolorButton" type="submit" class="footer-button">Reset Scores</button>
+                </form>
+            </div>
+
+            <!-- Nút Upload đứng riêng -->
+            <div class="footer-group">
+                <button type="button" id="upload" class="footer-button">Upload Image & Name</button>
+            </div>
+
+            <!-- Nhóm thêm thí sinh -->
+            <div class="footer-group">
+                <form id="add-contestant-form" class="footer-form">
+                    <input type="text" id="contestantName" placeholder="Contestant Name">
+                    <label for="contestantImageInput" class="custom-file-upload-button">Choose Image</label>
+                    <img id="preview-image" src="default-image.jpg" alt="Selected Image">
+                    <input type="file" id="contestantImageInput" name="image" required accept="image/*">
+                    <button type="button" id="addContestantButton" class="footer-button">Add Contestant</button>
+                </form>
+            </div>
+
+        </footer>
+    </div>
+
+    <datalist id="contestant-list"></datalist>
+    <script src="./js/control.js"></script>
+</body>
+
+</html>

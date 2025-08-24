@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DORZ</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      background-color: #000;
+      /* Nền màu đen */
+      color: #fff;
+      /* Chữ màu trắng */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      flex-direction: column;
+    }
+
+    .container {
+      background: #141212;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.912);
+      width: 100%;
+      max-width: 500px;
+      text-align: center;
+    }
+
+    h2 {
+      text-align: center;
+      color: #f3f3f3;
+    }
+
+    .language-selector {
+      margin-bottom: 15px;
+    }
+
+    select {
+      padding: 5px;
+      font-size: 14px;
+      border-radius: 5px;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+    }
+
+    label {
+      margin: 10px 0 5px;
+      color: #d4cccc;
+    }
+
+    input[type="text"],
+    select {
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      margin-bottom: 10px;
+      font-size: 16px;
+    }
+
+    .color-selector {
+      display: flex;
+      justify-content: center;
+      margin: 20px 0;
+      border: 2px solid rgb(235, 233, 233);
+      border-radius: 10px;
+      padding: 10px;
+    }
+
+    .color-box {
+      flex: 1;
+      height: 50px;
+      cursor: pointer;
+      border: 2px solid black;
+      position: relative;
+      transition: transform 0.3s, box-shadow 0.3s, z-index 0.3s;
+    }
+
+    .color-box.red {
+      background-color: #dc3545;
+    }
+
+    .color-box.blue {
+      background-color: #007bff;
+    }
+
+    .color-box.white {
+      background-color: #f8f9fa;
+    }
+
+    .color-box.selected {
+      transform: scale(1.1);
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+      z-index: 1;
+    }
+
+    button {
+      padding: 10px;
+      background-color: #28a745;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: background-color 0.3s;
+    }
+
+    button:hover {
+      background-color: #218838;
+    }
+
+    .footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 8px 0;
+      background-color: rgba(0, 0, 0, 0.5);
+      color: white;
+      font-size: 14px;
+      text-align: center;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Language Selector -->
+  <div class="language-selector">
+    <label for="language">🌍 Choose Language:</label>
+    <select id="language">
+      <option value="en">English</option>
+      <option value="vi">Vietnamese</option>
+      <option value="jp">Japanese</option>
+    </select>
+  </div>
+
+  <div class="container">
+    <h2>DORZ</h2>
+    <form id="scoreForm">
+      <label for="judgeName" id="label-judgeName">Judge Name:</label>
+      <input type="text" id="judgeName" name="judgeName" required />
+
+      <label for="color" id="label-color">Select Result:</label>
+      <div class="color-selector">
+        <div class="color-box red" data-color="red"></div>
+        <div class="color-box white" data-color="white"></div>
+        <div class="color-box blue" data-color="blue"></div>
+      </div>
+
+      <label for="round" id="label-round">Round:</label>
+      <select id="round" name="round" required>
+        <!-- The options will be updated dynamically -->
+      </select>
+
+      <button type="submit" id="btn-submit">Submit</button>
+    </form>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <p>Made by Trinh Phuong Huy aka Dom</p>
+    <p>Contact: huytrinh870@gmail.com</p>
+  </div>
+
+  <script src="./js/index.js"></script>
+</body>
+
+</html>
