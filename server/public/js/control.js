@@ -240,6 +240,34 @@ document.getElementById('addContestantButton').addEventListener('click', functio
     });
 });
 
+document.getElementById('deleteContestantButton').addEventListener('click', function () {
+    const contestantNameInput = document.getElementById('contestantName');
+
+    const name = contestantNameInput.value.trim();
+
+    // Kiểm tra đầu vào
+    if (!name) {
+        alert('Vui lòng nhập tên cho thí sinh.');
+        return;
+    }
+    const formData = new FormData();
+
+    formData.append('name', name);
+    const encodedName = encodeURIComponent(name);
+
+    fetch(`/api/contestant/${encodedName}`, {
+        method: 'DELETE',
+        body: formData
+    }).then(response => {
+        if (response.ok) {
+            alert('Contestant deleted successfully!');
+            populateContestantSuggestions();
+        } else {
+            alert('Failed to delete contestant.');
+        }
+    });
+});
+
 function handleTeamSelection(event) {
     const inputElement = event.target;
     const teamId = inputElement.id === 'message-1' ? '1' : '2';

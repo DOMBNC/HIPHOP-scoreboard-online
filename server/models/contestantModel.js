@@ -8,8 +8,8 @@ const updateContestant = (id, name, image_path) => {
     return dbRun('UPDATE contestants SET name = ?, image_path = ? WHERE id = ?', [name, image_path, id]);
 };
 
-const deleteContestant = (id) => {
-    return dbRun('DELETE FROM contestants WHERE id = ?', [id]);
+const deleteContestant = (name) => {
+    return dbRun('DELETE FROM contestants WHERE name = ?', [name]);
 };
 
 const getAllContestants = () => {

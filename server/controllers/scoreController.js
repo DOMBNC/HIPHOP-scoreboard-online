@@ -118,12 +118,13 @@ const updateContestant = async (req, res) => {
 };
 
 const deleteContestant = async (req, res) => {
-    const { id } = req.body;
-    if (!id) {
-        return res.status(400).json({ message: 'ID is required' });
+    const name = req.params.name;
+
+    if (!name) {
+        return res.status(400).json({ message: 'Name is required' });
     }
     try {
-        await contestantModel.deleteContestant(id);
+        await contestantModel.deleteContestant(name);
         res.status(200).json({ message: 'Contestant deleted successfully' });
     } catch (error) {
         console.error('Error deleting contestant:', error);

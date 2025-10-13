@@ -12,6 +12,6 @@ router.post('/reset-colors', scoreController.resetColors);
 router.get('/contestants', scoreController.getAllContestants);
 router.post('/contestant', upload.single('image'), scoreController.addContestant);
 router.put('/contestant', scoreController.updateContestant);
-router.delete('/contestant', scoreController.deleteContestant);
+router.delete('/contestant/:name', scoreController.deleteContestant);
 
 module.exports = router;
