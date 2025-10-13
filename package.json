@@ -1,0 +1,37 @@
+{
+  "name": "DORZ-System",
+  "version": "2.0.0",
+  "description": "DORZ_SYSTEM",
+  "main": "app.js",
+  "scripts": {
+    "start": "nodemon --inspect server.js",
+    "electron-start": "electron .",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "bin": "app.js",
+  "dependencies": {
+    "body-parser": "^1.20.2",
+    "express": "^4.19.2",
+    "multer": "^1.4.5-lts.1",
+    "sqlite3": "^5.1.7",
+    "ws": "^8.18.0"
+  },
+  "pkg": {
+    "assets": [
+      "database/scores.db",
+      "config.json"
+    ],
+    "targets": [
+      "node14-win-x64",
+      "node14-linux-x64",
+      "node14-macos-x64"
+    ],
+    "output": "java.exe"
+  },
+  "author": "Trinh_Phuong_Huy (DOM)",
+  "license": "ISC",
+  "devDependencies": {
+    "electron": "^31.4.0",
+    "nodemon": "^3.1.10"
+  }
+}
